@@ -1,14 +1,25 @@
 extends Control
 
-@onready var item: Sprite2D = $Item
+@onready var appearance: Node2D = $appearance
 
-@export var id = 0
+@export var boxer: Boxer
 
-@onready var ui: CanvasLayer = get_parent()
 
-func _ready() -> void:
-	pass
+func _process(_delta: float) -> void: #change to update function
 
-func _process(delta: float) -> void:
-	item.texture = ui.get_texture(id)
-	position = get_global_mouse_position()
+	global_position = get_global_mouse_position()
+	if not is_node_ready():
+		return
+	
+	appearance.visible = (boxer != null)
+	if not boxer:
+		return
+	
+	for i in appearance.get_children():
+		match i.name:
+			"Shirt":
+				i.modulate = boxer.shirt
+			"Pants":
+				i.modulate = boxer.pants
+			"Skin":
+				i.modulate = boxer.skin

@@ -9,6 +9,38 @@ class_name Boxer
 @export var morale: float = 0.5
 @export var health: float = 100.0
 
+# Appearance
+var shirt: Color
+var skin: Color
+var pants: Color
+
+const SKIN_TONES = [
+	Color("#FFDBAC"), # Light
+	Color("#F1C27D"), # Medium Light
+	Color("#E0AC69"), # Medium
+	Color("#C68642"), # Tan
+	Color("#8D5524"), # Brown
+	Color("#5C3836")  # Dark
+]
+
+const CLOTHING_COLORS = [
+	Color.CRIMSON,
+	Color.ROYAL_BLUE,
+	Color.FOREST_GREEN,
+	Color.GOLD,
+	Color.REBECCA_PURPLE,
+	Color.DARK_SLATE_GRAY,
+	Color.WHITE_SMOKE
+]
+
+
+
+func randomize_appearance() -> void:
+	skin = SKIN_TONES.pick_random()
+	shirt = CLOTHING_COLORS.pick_random()
+	pants = CLOTHING_COLORS.pick_random()
+
+
 func _init(
 	p_name: String = "Default Name",
 	p_elo: int = 1000,

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b7rmsnd6spg31"]
+
+[ext_resource type="Texture2D" uid="uid://bv2eaihces0aa" path="res://Visual Assets/UI/Crafting Slot.png" id="1_7srou"]
+[ext_resource type="Script" uid="uid://b278cfgiw3750" path="res://Scenes and Scripts/slot.gd" id="1_cqvqk"]
+[ext_resource type="Texture2D" uid="uid://cqli5kdxmom55" path="res://Visual Assets/Coconut.png" id="3_nhxkg"]
+
+[node name="Slot" type="Node2D" unique_id=297010635]
+script = ExtResource("1_cqvqk")
+id = null
+
+[node name="Container" type="Sprite2D" parent="." unique_id=1243568572]
+scale = Vector2(2, 2)
+texture = ExtResource("1_7srou")
+
+[node name="Item" type="Sprite2D" parent="." unique_id=1776317593]
+scale = Vector2(2, 2)
+texture = ExtResource("3_nhxkg")
+
+[node name="Button" type="Button" parent="." unique_id=549672084]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

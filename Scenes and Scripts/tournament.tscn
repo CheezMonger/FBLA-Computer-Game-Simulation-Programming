@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtbaj8dxmbb74"]
 
-[ext_resource type="Script" uid="uid://bf57ccaa77dqu" path="res://ui.gd" id="1_726g1"]
-[ext_resource type="Script" uid="uid://mgniuc80mu5b" path="res://cursor_item.gd" id="2_e6baw"]
+[ext_resource type="Script" uid="uid://bf57ccaa77dqu" path="res://Scenes and Scripts/ui.gd" id="1_726g1"]
+[ext_resource type="Script" uid="uid://mgniuc80mu5b" path="res://Scenes and Scripts/cursor_item.gd" id="2_e6baw"]
 [ext_resource type="PackedScene" uid="uid://b7rmsnd6spg31" path="res://Scenes and Scripts/slot.tscn" id="3_7ubrp"]
 
 [node name="Tournament" type="Control" unique_id=1067664678]

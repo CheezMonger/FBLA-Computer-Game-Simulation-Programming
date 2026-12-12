@@ -13,7 +13,7 @@ config_version=5
 config/name="Fbla Computer Game Simulation Programming"
 run/main_scene="uid://dtbaj8dxmbb74"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://Visual Assets/icon.svg"
+config/icon="res://Visual Assets/Island/Food/icon.svg"
 
 [display]
 

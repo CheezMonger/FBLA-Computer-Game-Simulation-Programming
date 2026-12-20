@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3 uid="uid://dai08l6vxspqs"]
+
+[ext_resource type="Script" uid="uid://de2afmdenk3or" path="res://Scenes and Scripts/chessboxing_ring.gd" id="1_tb6nb"]
+[ext_resource type="PackedScene" uid="uid://cp2unbwljk2vb" path="res://Scenes and Scripts/active_boxer.tscn" id="2_i65o2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tb6nb"]
+size = Vector2(193, 197)
+
+[node name="ChessboxingRing" type="Area2D"]
+script = ExtResource("1_tb6nb")
+
+[node name="posts" type="Node2D" parent="."]
+
+[node name="post1" type="Node2D" parent="posts"]
+
+[node name="post2" type="Node2D" parent="posts"]
+position = Vector2(0, 217)
+
+[node name="post3" type="Node2D" parent="posts"]
+position = Vector2(217, 217)
+
+[node name="post4" type="Node2D" parent="posts"]
+position = Vector2(217, 0)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -10.0
+offset_top = -8.0
+offset_right = 207.0
+offset_bottom = 209.0
+scale = Vector2(1.09342, 1.09342)
+mouse_filter = 2
+color = Color(0.32549, 0.454902, 1, 1)
+
+[node name="lines" type="Node2D" parent="."]
+
+[node name="line1" type="Line2D" parent="lines"]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0)
+default_color = Color(0.616893, 0.11545, 0, 1)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="line2" type="Line2D" parent="lines"]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0)
+default_color = Color(0.616893, 0.11545, 0, 1)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="line3" type="Line2D" parent="lines"]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0)
+default_color = Color(0.616893, 0.11545, 0, 1)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="line4" type="Line2D" parent="lines"]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0)
+default_color = Color(0.616893, 0.11545, 0, 1)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(108.5, 108.5)
+shape = SubResource("RectangleShape2D_tb6nb")
+
+[node name="boxers" type="Node" parent="."]
+
+[node name="ActiveBoxer" parent="boxers" instance=ExtResource("2_i65o2")]
+position = Vector2(98, 117)
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

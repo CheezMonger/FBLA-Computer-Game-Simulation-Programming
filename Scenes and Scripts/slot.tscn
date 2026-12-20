@@ -87,20 +87,4 @@ texture = ExtResource("3_cqvqk")
 region_enabled = true
 region_rect = Rect2(18, 3, 13, 10)
 
-[node name="shoe_r" type="Sprite2D" parent="appearance"]
-modulate = Color(0.297131, 0.163146, 0.0751739, 1)
-position = Vector2(12, 16)
-scale = Vector2(3.66667, 3.66667)
-texture = ExtResource("3_cqvqk")
-region_enabled = true
-region_rect = Rect2(50, 6, 4, 6)
-
-[node name="shoe_l" type="Sprite2D" parent="appearance"]
-modulate = Color(0.297131, 0.163146, 0.0751739, 1)
-position = Vector2(-7, 16)
-scale = Vector2(3.66667, 3.66667)
-texture = ExtResource("3_cqvqk")
-region_enabled = true
-region_rect = Rect2(50, 6, 4, 6)
-
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

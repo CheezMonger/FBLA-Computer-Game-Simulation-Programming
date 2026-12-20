@@ -1,28 +1,18 @@
-[gd_scene load_steps=5 format=3 uid="uid://dtbaj8dxmbb74"]
+[gd_scene load_steps=6 format=3 uid="uid://dtbaj8dxmbb74"]
 
 [ext_resource type="Script" uid="uid://bf57ccaa77dqu" path="res://Scenes and Scripts/ui.gd" id="1_726g1"]
 [ext_resource type="Script" uid="uid://mgniuc80mu5b" path="res://Scenes and Scripts/cursor_item.gd" id="2_e6baw"]
 [ext_resource type="PackedScene" uid="uid://b7rmsnd6spg31" path="res://Scenes and Scripts/slot.tscn" id="3_7ubrp"]
 [ext_resource type="Texture2D" uid="uid://dl2tyuounb6mo" path="res://Visual Assets/Character/boxer_topdown/Sheet.png" id="3_e6baw"]
+[ext_resource type="PackedScene" uid="uid://dai08l6vxspqs" path="res://Scenes and Scripts/chessboxing_ring.tscn" id="5_7ubrp"]
 
 [node name="Tournament" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+mouse_filter = 2
 
 [node name="UI" type="CanvasLayer" parent="."]
 script = ExtResource("1_726g1")
-
-[node name="ColorRect" type="ColorRect" parent="UI"]
-z_index = -4096
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1.0
-offset_right = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.0300428, 2.40654e-08, 0.291981, 1)
 
 [node name="Cursor Item" type="Control" parent="UI"]
 layout_mode = 3
@@ -96,36 +86,46 @@ texture = ExtResource("3_e6baw")
 region_enabled = true
 region_rect = Rect2(18, 3, 13, 10)
 
-[node name="shoe_r" type="Sprite2D" parent="UI/Cursor Item/appearance"]
-modulate = Color(0.297131, 0.163146, 0.0751739, 1)
-position = Vector2(12, 16)
-scale = Vector2(3.66667, 3.66667)
-texture = ExtResource("3_e6baw")
-region_enabled = true
-region_rect = Rect2(50, 6, 4, 6)
-
-[node name="shoe_l" type="Sprite2D" parent="UI/Cursor Item/appearance"]
-modulate = Color(0.297131, 0.163146, 0.0751739, 1)
-position = Vector2(-7, 16)
-scale = Vector2(3.66667, 3.66667)
-texture = ExtResource("3_e6baw")
-region_enabled = true
-region_rect = Rect2(50, 6, 4, 6)
-
 [node name="Slot" parent="UI" instance=ExtResource("3_7ubrp")]
-position = Vector2(169, 536)
+position = Vector2(183, 517)
+scale = Vector2(0.776865, 0.776865)
 
 [node name="Slot2" parent="UI" instance=ExtResource("3_7ubrp")]
-position = Vector2(327, 536)
+position = Vector2(341, 517)
+scale = Vector2(0.776865, 0.776865)
 
 [node name="Slot3" parent="UI" instance=ExtResource("3_7ubrp")]
-position = Vector2(485, 536)
+position = Vector2(499, 517)
+scale = Vector2(0.776865, 0.776865)
 
 [node name="Slot4" parent="UI" instance=ExtResource("3_7ubrp")]
-position = Vector2(643, 536)
+position = Vector2(657, 517)
+scale = Vector2(0.776865, 0.776865)
 
 [node name="Slot5" parent="UI" instance=ExtResource("3_7ubrp")]
-position = Vector2(801, 536)
+position = Vector2(815, 517)
+scale = Vector2(0.776865, 0.776865)
 
 [node name="Slot6" parent="UI" instance=ExtResource("3_7ubrp")]
-position = Vector2(959, 536)
+position = Vector2(973, 517)
+scale = Vector2(0.776865, 0.776865)
+
+[node name="ChessboxingRing" parent="." instance=ExtResource("5_7ubrp")]
+z_index = 8
+position = Vector2(71, 51)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -4096
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1193.0
+offset_bottom = 694.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0300428, 2.40654e-08, 0.291981, 1)
+
+[connection signal="was_clicked" from="ChessboxingRing" to="UI/Cursor Item" method="_on_chessboxing_ring_was_clicked"]

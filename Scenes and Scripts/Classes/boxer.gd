@@ -34,7 +34,7 @@ const CLOTHING_COLORS = [
 	Color.WHITE_SMOKE
 ]
 const HAIR_COLORS = [
-	Color.BLACK,
+	Color.DIM_GRAY,
 	Color.SADDLE_BROWN,
 	Color.SIENNA,
 	Color.PERU,

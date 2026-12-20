@@ -10,9 +10,10 @@ class_name Boxer
 @export var health: float = 100.0
 
 # Appearance
-var shirt: Color
+var gloves: Color
 var skin: Color
-var pants: Color
+var shoes: Color
+var hair: Color
 
 const SKIN_TONES = [
 	Color("#FFDBAC"), # Light
@@ -32,13 +33,27 @@ const CLOTHING_COLORS = [
 	Color.DARK_SLATE_GRAY,
 	Color.WHITE_SMOKE
 ]
+const HAIR_COLORS = [
+	Color.BLACK,
+	Color.SADDLE_BROWN,
+	Color.SIENNA,
+	Color.PERU,
+	Color.SANDY_BROWN,
+	Color.GOLDENROD,
+	Color.WHEAT,
+	Color.FIREBRICK,
+	Color.SILVER,
+	Color.DIM_GRAY
+]
 
 
 
 func randomize_appearance() -> void:
 	skin = SKIN_TONES.pick_random()
-	shirt = CLOTHING_COLORS.pick_random()
-	pants = CLOTHING_COLORS.pick_random()
+	hair = HAIR_COLORS.pick_random()
+	gloves = CLOTHING_COLORS.pick_random()
+	shoes = CLOTHING_COLORS.pick_random()
+	
 
 
 func _init(

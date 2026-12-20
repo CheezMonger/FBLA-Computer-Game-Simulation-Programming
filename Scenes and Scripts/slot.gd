@@ -18,12 +18,15 @@ func _process(_delta: float) -> void: #change to update function
 	
 	for i in appearance.get_children():
 		match i.name:
-			"Shirt":
-				i.modulate = boxer.shirt
-			"Pants":
-				i.modulate = boxer.pants
-			"Skin":
-				i.modulate = boxer.skin
+			"head":
+				i.modulate = boxer.hair
+			"arm_r1", "arm_l1":
+				i.modulate = boxer.skin 
+			"glove_r", "glove_l":
+				i.modulate = boxer.gloves
+			"shoe_r", "shoe_l":
+				i.modulate = boxer.shoes
+
 
 func _on_button_pressed() -> void:
 	swap_with_cursor()

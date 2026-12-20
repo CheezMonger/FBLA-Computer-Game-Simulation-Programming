@@ -1,22 +1,18 @@
-[gd_scene format=3 uid="uid://dtbaj8dxmbb74"]
+[gd_scene load_steps=5 format=3 uid="uid://dtbaj8dxmbb74"]
 
 [ext_resource type="Script" uid="uid://bf57ccaa77dqu" path="res://Scenes and Scripts/ui.gd" id="1_726g1"]
 [ext_resource type="Script" uid="uid://mgniuc80mu5b" path="res://Scenes and Scripts/cursor_item.gd" id="2_e6baw"]
 [ext_resource type="PackedScene" uid="uid://b7rmsnd6spg31" path="res://Scenes and Scripts/slot.tscn" id="3_7ubrp"]
-[ext_resource type="Texture2D" uid="uid://i0injyf7htax" path="res://Visual Assets/Character/boxer_placeholder/outline.png" id="3_odxbd"]
-[ext_resource type="Texture2D" uid="uid://5ww01gtf1vja" path="res://Visual Assets/Character/boxer_placeholder/face.png" id="4_ipat7"]
-[ext_resource type="Texture2D" uid="uid://pllpjv2unb3k" path="res://Visual Assets/Character/boxer_placeholder/pants.png" id="5_jjt4a"]
-[ext_resource type="Texture2D" uid="uid://dxlttnxi3ivp3" path="res://Visual Assets/Character/boxer_placeholder/shirt.png" id="6_l74xk"]
-[ext_resource type="Texture2D" uid="uid://blisholqsd1ui" path="res://Visual Assets/Character/boxer_placeholder/skin.png" id="7_63344"]
+[ext_resource type="Texture2D" uid="uid://dl2tyuounb6mo" path="res://Visual Assets/Character/boxer_topdown/Sheet.png" id="3_e6baw"]
 
-[node name="Tournament" type="Control" unique_id=1067664678]
+[node name="Tournament" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1395772273]
+[node name="UI" type="CanvasLayer" parent="."]
 script = ExtResource("1_726g1")
 
-[node name="ColorRect" type="ColorRect" parent="UI" unique_id=427655517]
+[node name="ColorRect" type="ColorRect" parent="UI"]
 z_index = -4096
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,9 +22,9 @@ offset_right = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.030042782, 2.4065375e-08, 0.29198104, 1)
+color = Color(0.0300428, 2.40654e-08, 0.291981, 1)
 
-[node name="Cursor Item" type="Control" parent="UI" unique_id=1200953840]
+[node name="Cursor Item" type="Control" parent="UI"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -36,52 +32,100 @@ offset_bottom = 40.0
 mouse_filter = 2
 script = ExtResource("2_e6baw")
 
-[node name="appearance" type="Node2D" parent="UI/Cursor Item" unique_id=374386714]
+[node name="appearance" type="Node2D" parent="UI/Cursor Item"]
+z_index = 10
 
-[node name="Outline" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=2068917589]
-modulate = Color(0.39308554, 0.3930855, 0.39308548, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("3_odxbd")
+[node name="head" type="Sprite2D" parent="UI/Cursor Item/appearance"]
+modulate = Color(0.201527, 0.201527, 0.201527, 1)
+z_index = 6
+position = Vector2(0.715927, 35.0192)
+scale = Vector2(3.66667, 3.66667)
+texture = ExtResource("3_e6baw")
+region_enabled = true
+region_rect = Rect2(34, 2, 12, 12)
 
-[node name="Face" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=159597708]
-modulate = Color(0, 0, 0, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("4_ipat7")
+[node name="arm_r1" type="Sprite2D" parent="UI/Cursor Item/appearance"]
+modulate = Color(0.814761, 0.575257, 0.270618, 1)
+position = Vector2(32.7159, 22.0192)
+rotation = 0.493672
+scale = Vector2(3.66667, 3.66667)
+texture = ExtResource("3_e6baw")
+region_enabled = true
+region_rect = Rect2(3, 0, 10, 16)
 
-[node name="Pants" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=1945292449]
-modulate = Color(0.53524035, 0.68628323, 1, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("5_jjt4a")
+[node name="arm_r2" type="Sprite2D" parent="UI/Cursor Item/appearance/arm_r1"]
+position = Vector2(-5.23641, -9.73103)
+rotation = -0.687295
+scale = Vector2(0.855753, 0.855753)
+texture = ExtResource("3_e6baw")
+region_enabled = true
+region_rect = Rect2(3, 0, 10, 16)
 
-[node name="Shirt" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=462460700]
-modulate = Color(1, 0.4166032, 0.34792536, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("6_l74xk")
+[node name="arm_l1" type="Sprite2D" parent="UI/Cursor Item/appearance"]
+modulate = Color(0.814761, 0.575257, 0.270618, 1)
+position = Vector2(-27.2841, 23.5008)
+rotation = -0.786753
+scale = Vector2(3.66667, 3.66667)
+texture = ExtResource("3_e6baw")
+region_enabled = true
+region_rect = Rect2(3, 0, 10, 16)
 
-[node name="Skin" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=718082859]
-modulate = Color(0.87683696, 0.60161054, 0.51849186, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("7_63344")
+[node name="arm_l2" type="Sprite2D" parent="UI/Cursor Item/appearance/arm_l1"]
+position = Vector2(6.1826, -8.47692)
+rotation = 0.946605
+scale = Vector2(-0.874912, -0.874912)
+texture = ExtResource("3_e6baw")
+region_enabled = true
+region_rect = Rect2(3, 0, 10, 16)
 
-[node name="Slot" parent="UI" unique_id=297010635 instance=ExtResource("3_7ubrp")]
+[node name="glove_r" type="Sprite2D" parent="UI/Cursor Item/appearance"]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(25.7159, -40.4992)
+rotation = -0.23395
+scale = Vector2(-3.492, 3.492)
+texture = ExtResource("3_e6baw")
+region_enabled = true
+region_rect = Rect2(18, 3, 13, 10)
+
+[node name="glove_l" type="Sprite2D" parent="UI/Cursor Item/appearance"]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-25.2841, -41.4992)
+rotation = 0.306972
+scale = Vector2(3.49174, 3.49174)
+texture = ExtResource("3_e6baw")
+region_enabled = true
+region_rect = Rect2(18, 3, 13, 10)
+
+[node name="shoe_r" type="Sprite2D" parent="UI/Cursor Item/appearance"]
+modulate = Color(0.297131, 0.163146, 0.0751739, 1)
+position = Vector2(12, 16)
+scale = Vector2(3.66667, 3.66667)
+texture = ExtResource("3_e6baw")
+region_enabled = true
+region_rect = Rect2(50, 6, 4, 6)
+
+[node name="shoe_l" type="Sprite2D" parent="UI/Cursor Item/appearance"]
+modulate = Color(0.297131, 0.163146, 0.0751739, 1)
+position = Vector2(-7, 16)
+scale = Vector2(3.66667, 3.66667)
+texture = ExtResource("3_e6baw")
+region_enabled = true
+region_rect = Rect2(50, 6, 4, 6)
+
+[node name="Slot" parent="UI" instance=ExtResource("3_7ubrp")]
 position = Vector2(169, 536)
 
-[node name="Slot2" parent="UI" unique_id=797407046 instance=ExtResource("3_7ubrp")]
+[node name="Slot2" parent="UI" instance=ExtResource("3_7ubrp")]
 position = Vector2(327, 536)
 
-[node name="Slot3" parent="UI" unique_id=1932588243 instance=ExtResource("3_7ubrp")]
+[node name="Slot3" parent="UI" instance=ExtResource("3_7ubrp")]
 position = Vector2(485, 536)
 
-[node name="Slot4" parent="UI" unique_id=1696809224 instance=ExtResource("3_7ubrp")]
+[node name="Slot4" parent="UI" instance=ExtResource("3_7ubrp")]
 position = Vector2(643, 536)
 
-[node name="Slot5" parent="UI" unique_id=934858739 instance=ExtResource("3_7ubrp")]
+[node name="Slot5" parent="UI" instance=ExtResource("3_7ubrp")]
 position = Vector2(801, 536)
 
-[node name="Slot6" parent="UI" unique_id=107395469 instance=ExtResource("3_7ubrp")]
+[node name="Slot6" parent="UI" instance=ExtResource("3_7ubrp")]
 position = Vector2(959, 536)

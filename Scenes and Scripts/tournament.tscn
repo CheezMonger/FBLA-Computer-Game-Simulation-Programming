@@ -1,72 +1,46 @@
 [gd_scene format=3 uid="uid://dtbaj8dxmbb74"]
 
+[ext_resource type="Script" uid="uid://dyhqnejjcr3jv" path="res://Scenes and Scripts/tournament.gd" id="1_7ubrp"]
 [ext_resource type="Script" uid="uid://bf57ccaa77dqu" path="res://Scenes and Scripts/ui.gd" id="1_726g1"]
 [ext_resource type="Script" uid="uid://mgniuc80mu5b" path="res://Scenes and Scripts/cursor_item.gd" id="2_e6baw"]
 [ext_resource type="PackedScene" uid="uid://b7rmsnd6spg31" path="res://Scenes and Scripts/slot.tscn" id="3_7ubrp"]
-[ext_resource type="Texture2D" uid="uid://i0injyf7htax" path="res://Visual Assets/Character/boxer_placeholder/outline.png" id="3_odxbd"]
-[ext_resource type="Texture2D" uid="uid://5ww01gtf1vja" path="res://Visual Assets/Character/boxer_placeholder/face.png" id="4_ipat7"]
-[ext_resource type="Texture2D" uid="uid://pllpjv2unb3k" path="res://Visual Assets/Character/boxer_placeholder/pants.png" id="5_jjt4a"]
-[ext_resource type="Texture2D" uid="uid://dxlttnxi3ivp3" path="res://Visual Assets/Character/boxer_placeholder/shirt.png" id="6_l74xk"]
-[ext_resource type="Texture2D" uid="uid://blisholqsd1ui" path="res://Visual Assets/Character/boxer_placeholder/skin.png" id="7_63344"]
+[ext_resource type="Theme" uid="uid://bw41bxsj2ocq3" path="res://Punch Out Theme.tres" id="5_7ubrp"]
+[ext_resource type="Texture2D" uid="uid://bn1y854ovymfh" path="res://Visual Assets/Boxing Ring.png" id="6_ntaum"]
+[ext_resource type="FontFile" uid="uid://5onl5nspci5o" path="res://MMRock9.woff" id="6_x53m4"]
 
 [node name="Tournament" type="Control" unique_id=1067664678]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7ubrp")
+metadata/_edit_lock_ = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1395772273]
 script = ExtResource("1_726g1")
 
-[node name="ColorRect" type="ColorRect" parent="UI" unique_id=427655517]
-z_index = -4096
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1.0
-offset_right = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.030042782, 2.4065375e-08, 0.29198104, 1)
-
 [node name="Cursor Item" type="Control" parent="UI" unique_id=1200953840]
+z_index = 999
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 165.0
+offset_top = 97.0
+offset_right = 205.0
+offset_bottom = 137.0
 mouse_filter = 2
 script = ExtResource("2_e6baw")
 
-[node name="appearance" type="Node2D" parent="UI/Cursor Item" unique_id=374386714]
-
-[node name="Outline" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=2068917589]
-modulate = Color(0.39308554, 0.3930855, 0.39308548, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("3_odxbd")
-
-[node name="Face" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=159597708]
-modulate = Color(0, 0, 0, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("4_ipat7")
-
-[node name="Pants" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=1945292449]
-modulate = Color(0.53524035, 0.68628323, 1, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("5_jjt4a")
-
-[node name="Shirt" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=462460700]
-modulate = Color(1, 0.4166032, 0.34792536, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("6_l74xk")
-
-[node name="Skin" type="Sprite2D" parent="UI/Cursor Item/appearance" unique_id=718082859]
-modulate = Color(0.87683696, 0.60161054, 0.51849186, 1)
-z_index = 14
-scale = Vector2(0.12759483, 0.12759483)
-texture = ExtResource("7_63344")
+[node name="Label" type="Label" parent="UI/Cursor Item" unique_id=1817718100]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 58.0
+offset_right = 52.0
+offset_bottom = 81.0
+theme = ExtResource("5_7ubrp")
+text = "mike tyson"
+horizontal_alignment = 1
 
 [node name="Slot" parent="UI" unique_id=297010635 instance=ExtResource("3_7ubrp")]
 position = Vector2(169, 536)
@@ -85,3 +59,116 @@ position = Vector2(801, 536)
 
 [node name="Slot6" parent="UI" unique_id=107395469 instance=ExtResource("3_7ubrp")]
 position = Vector2(959, 536)
+
+[node name="Team Name" type="Label" parent="UI" unique_id=881903539]
+offset_top = 616.0
+offset_right = 1152.0
+offset_bottom = 639.0
+theme = ExtResource("5_7ubrp")
+theme_override_font_sizes/font_size = 26
+text = "The Chessboxing Champions"
+horizontal_alignment = 1
+
+[node name="Money Count" type="Control" parent="UI" unique_id=30773526]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Dollar Sign (separate bc different font)" type="Label" parent="UI/Money Count" unique_id=999326390]
+layout_mode = 0
+offset_left = -296.0
+offset_top = 8.0
+offset_right = 354.0
+offset_bottom = 38.0
+theme = ExtResource("5_7ubrp")
+theme_override_fonts/font = ExtResource("6_x53m4")
+theme_override_font_sizes/font_size = 26
+text = "$"
+horizontal_alignment = 1
+
+[node name="Amount" type="Label" parent="UI/Money Count" unique_id=1828482114]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 11.0
+offset_right = 693.0
+offset_bottom = 38.0
+theme = ExtResource("5_7ubrp")
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="Boxing Ring" type="NinePatchRect" parent="." unique_id=1206229915]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 80.0
+offset_bottom = 128.0
+scale = Vector2(4, 4)
+texture = ExtResource("6_ntaum")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 19
+patch_margin_top = 19
+patch_margin_right = 19
+patch_margin_bottom = 19
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Boxing Ring2" type="NinePatchRect" parent="." unique_id=1489399995]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 192.0
+offset_right = 368.0
+offset_bottom = 256.0
+scale = Vector2(4, 4)
+texture = ExtResource("6_ntaum")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 19
+patch_margin_top = 19
+patch_margin_right = 19
+patch_margin_bottom = 19
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Boxing Ring3" type="NinePatchRect" parent="." unique_id=554507248]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 64.0
+offset_right = 656.0
+offset_bottom = 128.0
+scale = Vector2(4, 4)
+texture = ExtResource("6_ntaum")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 19
+patch_margin_top = 19
+patch_margin_right = 19
+patch_margin_bottom = 19
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Boxing Ring4" type="NinePatchRect" parent="." unique_id=2106469553]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 192.0
+offset_right = 944.0
+offset_bottom = 256.0
+scale = Vector2(4, 4)
+texture = ExtResource("6_ntaum")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 19
+patch_margin_top = 19
+patch_margin_right = 19
+patch_margin_bottom = 19
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=427655517]
+z_index = -4096
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.030042782, 2.4065375e-08, 0.29198104, 1)
+metadata/_edit_lock_ = true

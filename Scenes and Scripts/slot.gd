@@ -1,38 +1,54 @@
 extends Node2D
 
-@onready var appearance: Node2D = $appearance
+@onready var boxer = $BoxerItem
 @onready var cursor_item: Control = $"../Cursor Item"
 
+@onready var ui: CanvasLayer = $".."
 
-@export var boxer: Boxer
-
-func _ready() -> void:
-	random_boxer()
-func _process(_delta: float) -> void: #change to update function
+func _process(_delta: float) -> void:
 	if not is_node_ready():
 		return
-
-	appearance.visible = (boxer != null)
-	if not boxer:
-		return
 	
-	for i in appearance.get_children():
-		match i.name:
-			"Shirt":
-				i.modulate = boxer.shirt
-			"Pants":
-				i.modulate = boxer.pants
-			"Skin":
-				i.modulate = boxer.skin
+	boxer = get_child(get_child_count()-1)
+	if !boxer is BoxerItem:
+		boxer = null
+	#if get_child(0) is BoxerItem:
+		#boxer.visible = (boxer != null)
+		#
+		#if not boxer:
+			#return
 
 func _on_button_pressed() -> void:
 	swap_with_cursor()
 
 func swap_with_cursor() -> void:
-	var temp_boxer: Boxer = boxer
-	boxer = cursor_item.boxer
-	cursor_item.boxer = temp_boxer
-func random_boxer():
-	var new_boxer = Boxer.new()
-	new_boxer.randomize_appearance()
-	boxer = new_boxer
+	if !get_tree().current_scene.name == "Title":
+		if cursor_item.get_child_count() > 1 and cursor_item.get_child(1) is BoxerItem and boxer != null:
+			var cursor_boxer = cursor_item.get_child(1).duplicate()
+			cursor_boxer.first_load = false
+			var slot_boxer = boxer.duplicate()
+			slot_boxer.first_load = false
+			cursor_item.add_child(slot_boxer)
+			boxer.queue_free()
+			add_child(cursor_boxer)
+			cursor_item.get_child(1).queue_free()
+
+		elif boxer != null:
+			var slot_boxer = boxer.duplicate()
+			slot_boxer.first_load = false
+			cursor_item.add_child(slot_boxer)
+			boxer.queue_free()
+		elif cursor_item.get_child_count() > 1 and cursor_item.get_child(1) is BoxerItem:
+			var cursor_boxer = cursor_item.get_child(1).duplicate()
+			cursor_boxer.first_load = false
+			add_child(cursor_boxer)
+			cursor_item.get_child(1).queue_free()
+		else:
+			pass
+
+func _on_title_gender_changed() -> void:
+	boxer.gender_change()
+	boxer.update_appearance()
+
+func _on_title_update_appearance() -> void:
+	boxer.update_appearance()

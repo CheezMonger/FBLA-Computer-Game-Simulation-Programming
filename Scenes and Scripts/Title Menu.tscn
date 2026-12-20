@@ -1,0 +1,277 @@
+[gd_scene format=3 uid="uid://cjn2khd5duykf"]
+
+[ext_resource type="Script" uid="uid://cp0mxd6n8ltvk" path="res://Scenes and Scripts/title_menu.gd" id="1_ovx4t"]
+[ext_resource type="Theme" uid="uid://bw41bxsj2ocq3" path="res://Punch Out Theme.tres" id="1_tp4g5"]
+[ext_resource type="PackedScene" uid="uid://b7rmsnd6spg31" path="res://Scenes and Scripts/slot.tscn" id="3_8llni"]
+[ext_resource type="Texture2D" uid="uid://do376djrm4u8m" path="res://Visual Assets/UI/Arrow.png" id="4_eq6hd"]
+[ext_resource type="Script" uid="uid://mgniuc80mu5b" path="res://Scenes and Scripts/cursor_item.gd" id="5_scrj4"]
+
+[node name="Title" type="Control" unique_id=407053848]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ovx4t")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1404023059]
+
+[node name="Slot" parent="CanvasLayer" unique_id=297010635 instance=ExtResource("3_8llni")]
+position = Vector2(256, 504)
+scale = Vector2(2, 2)
+
+[node name="Container" parent="CanvasLayer/Slot" index="0" unique_id=1243568572]
+visible = false
+
+[node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=1064548344]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.07058824, 0.41568628, 1)
+metadata/_edit_lock_ = true
+
+[node name="Team Name" type="LineEdit" parent="CanvasLayer" unique_id=296567903]
+offset_left = 40.0
+offset_top = 64.0
+offset_right = 492.0
+offset_bottom = 158.0
+theme = ExtResource("1_tp4g5")
+theme_override_font_sizes/font_size = 20
+placeholder_text = "Enter your team's name"
+
+[node name="Jersey" type="Control" parent="CanvasLayer" unique_id=1699946066]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -56.0
+offset_top = 160.0
+offset_right = -16.0
+offset_bottom = 200.0
+
+[node name="Jersey Label" type="Label" parent="CanvasLayer/Jersey" unique_id=2112182951]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.008680556
+anchor_right = -0.008680556
+offset_left = 528.2778
+offset_top = 16.0
+offset_right = 826.2778
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_tp4g5")
+text = "Select Jersey Color:"
+horizontal_alignment = 1
+
+[node name="Jersey Color" type="ColorPicker" parent="CanvasLayer/Jersey" unique_id=1725534828]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45833334
+anchor_top = 0.037037037
+anchor_right = 0.7170139
+anchor_bottom = 0.4675926
+offset_left = 509.66666
+offset_top = 22.518518
+offset_right = 797.31946
+offset_bottom = 269.2963
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_tp4g5")
+color = Color(0.13725491, 0.16078432, 0.5254902, 1)
+edit_alpha = false
+edit_intensity = false
+can_add_swatches = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="Accent" type="Control" parent="CanvasLayer" unique_id=1522426813]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -32.0
+offset_top = 160.0
+offset_right = 8.0
+offset_bottom = 200.0
+
+[node name="Accent Label" type="Label" parent="CanvasLayer/Accent" unique_id=737331107]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.008680556
+anchor_right = -0.008680556
+offset_left = 847.7222
+offset_top = 16.0
+offset_right = 1145.7222
+offset_bottom = 27.0
+theme = ExtResource("1_tp4g5")
+text = "Select Accent Color:"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Accent Color" type="ColorPicker" parent="CanvasLayer/Accent" unique_id=196648881]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7291667
+anchor_top = 0.037037037
+anchor_right = 0.9878472
+anchor_bottom = 0.4675926
+offset_left = 810.8333
+offset_top = 22.518518
+offset_right = 1098.4861
+offset_bottom = 269.2963
+theme = ExtResource("1_tp4g5")
+color = Color(0.99215686, 0.7921569, 0, 1)
+edit_alpha = false
+edit_intensity = false
+can_add_swatches = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+presets_visible = false
+metadata/_edit_use_anchors_ = true
+
+[node name="Male" type="Control" parent="CanvasLayer" unique_id=2024378289]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 152.0
+offset_top = 184.0
+offset_right = 192.0
+offset_bottom = 224.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Male" unique_id=861444918]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -15.5
+offset_right = 60.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_tp4g5")
+theme_override_font_sizes/font_size = 30
+text = "MALE"
+
+[node name="Button" type="CheckBox" parent="CanvasLayer/Male" unique_id=1108407507]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_right = -4.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_tp4g5")
+button_pressed = true
+
+[node name="Female" type="Control" parent="CanvasLayer" unique_id=1805749434]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 336.0
+offset_top = 184.0
+offset_right = 376.0
+offset_bottom = 224.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Female" unique_id=1141391076]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -15.5
+offset_right = 90.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_tp4g5")
+theme_override_font_sizes/font_size = 30
+text = "FeMALE"
+
+[node name="Button" type="CheckBox" parent="CanvasLayer/Female" unique_id=1478180527]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_right = -4.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+theme = ExtResource("1_tp4g5")
+
+[node name="Start Game" type="Control" parent="CanvasLayer" unique_id=1664799659]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 879.0
+offset_top = 488.0
+offset_right = 919.0
+offset_bottom = 528.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Start Game" unique_id=140538775]
+layout_mode = 0
+offset_left = -263.0
+offset_top = 24.0
+offset_right = 217.0
+offset_bottom = 184.0
+theme = ExtResource("1_tp4g5")
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 120
+text = "Go!"
+
+[node name="Button" type="Button" parent="CanvasLayer/Start Game" unique_id=85129323]
+layout_mode = 0
+offset_left = 81.0
+offset_top = -16.0
+offset_right = 305.0
+offset_bottom = 169.0
+icon = ExtResource("4_eq6hd")
+flat = true
+expand_icon = true
+
+[node name="Cursor Item" type="Control" parent="CanvasLayer" unique_id=18450143]
+z_index = 999
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+script = ExtResource("5_scrj4")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=177447217]
+offset_left = 136.0
+offset_top = 376.0
+offset_right = 376.0
+offset_bottom = 624.0
+
+[connection signal="gender_changed" from="." to="CanvasLayer/Slot" method="_on_title_gender_changed"]
+[connection signal="gender_changed" from="." to="CanvasLayer/Cursor Item" method="_on_title_gender_changed"]
+[connection signal="update_appearance" from="." to="CanvasLayer/Slot" method="_on_title_update_appearance"]
+[connection signal="update_appearance" from="." to="CanvasLayer/Cursor Item" method="_on_title_update_appearance"]
+[connection signal="text_changed" from="CanvasLayer/Team Name" to="." method="_on_line_edit_text_changed"]
+[connection signal="color_changed" from="CanvasLayer/Jersey/Jersey Color" to="." method="_on_jersey_color_color_changed"]
+[connection signal="color_changed" from="CanvasLayer/Accent/Accent Color" to="." method="_on_accent_color_color_changed"]
+[connection signal="pressed" from="CanvasLayer/Male/Button" to="." method="_on_male_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Female/Button" to="." method="_on_female_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Start Game/Button" to="." method="_on_button_pressed"]
+
+[editable path="CanvasLayer/Slot"]

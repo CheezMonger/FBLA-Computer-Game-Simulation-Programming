@@ -1,0 +1,17 @@
+[gd_resource type="Theme" format=3 uid="uid://bw41bxsj2ocq3"]
+
+[ext_resource type="FontFile" uid="uid://dedpdc1bq2mx0" path="res://punch-out-nes.woff" id="1_jlx1a"]
+[ext_resource type="Texture2D" uid="uid://cenwqq4ea3xen" path="res://Visual Assets/UI/Check Slot Dark.png" id="2_e8qgy"]
+[ext_resource type="Texture2D" uid="uid://bv2eaihces0aa" path="res://Visual Assets/UI/Crafting Slot.png" id="3_fhon5"]
+
+[resource]
+default_font = ExtResource("1_jlx1a")
+default_font_size = 50
+CheckBox/icons/checked = ExtResource("2_e8qgy")
+CheckBox/icons/checked_disabled = ExtResource("2_e8qgy")
+CheckBox/icons/unchecked = ExtResource("3_fhon5")
+CheckBox/icons/unchecked_disabled = ExtResource("3_fhon5")
+Label/colors/font_color = Color(0.88235295, 0.8862745, 0.91764706, 1)
+Label/colors/font_outline_color = Color(0.09279031, 0.09872732, 0.14036337, 1)
+Label/constants/outline_size = 17
+Label/font_sizes/font_size = 10

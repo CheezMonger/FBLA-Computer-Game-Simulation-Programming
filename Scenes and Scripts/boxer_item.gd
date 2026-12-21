@@ -66,11 +66,11 @@ func update_stats():
 				"HealthLabel":
 					i.text = "H: " + str(boxer.health)
 				"MoraleLabel":
-					i.text = "M: " + str(boxer.health)
+					i.text = "M: " + str(boxer.morale)
 				"EloLabel":
-					i.text = "E: " + str(int(boxer.health))
+					i.text = "E: " + str(int(boxer.elo))
 				"StrengthLabel":
-					i.text = "S: " + str(boxer.health)
+					i.text = "S: " + str(boxer.boxing_skill)
 
 func random_boxer():
 	var new_boxer = Boxer.new()

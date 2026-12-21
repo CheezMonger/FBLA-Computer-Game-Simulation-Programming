@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://mgniuc80mu5b" path="res://Scenes and Scripts/cursor_item.gd" id="2_e6baw"]
 [ext_resource type="PackedScene" uid="uid://b7rmsnd6spg31" path="res://Scenes and Scripts/slot.tscn" id="3_7ubrp"]
 [ext_resource type="Theme" uid="uid://bw41bxsj2ocq3" path="res://Punch Out Theme.tres" id="5_7ubrp"]
-[ext_resource type="Texture2D" uid="uid://bn1y854ovymfh" path="res://Visual Assets/Boxing Ring.png" id="6_ntaum"]
 [ext_resource type="FontFile" uid="uid://5onl5nspci5o" path="res://MMRock9.woff" id="6_x53m4"]
+[ext_resource type="PackedScene" uid="uid://sauej26tyky1" path="res://Scenes and Scripts/boxingring.tscn" id="8_odxbd"]
 
 [node name="Tournament" type="Control" unique_id=1067664678]
 layout_mode = 3
@@ -15,6 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_7ubrp")
 metadata/_edit_lock_ = true
 
@@ -97,70 +98,6 @@ theme = ExtResource("5_7ubrp")
 theme_override_font_sizes/font_size = 26
 text = "0"
 
-[node name="Boxing Ring" type="NinePatchRect" parent="." unique_id=1206229915]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 64.0
-offset_right = 80.0
-offset_bottom = 128.0
-scale = Vector2(4, 4)
-texture = ExtResource("6_ntaum")
-region_rect = Rect2(0, 0, 32, 32)
-patch_margin_left = 19
-patch_margin_top = 19
-patch_margin_right = 19
-patch_margin_bottom = 19
-axis_stretch_horizontal = 2
-axis_stretch_vertical = 2
-
-[node name="Boxing Ring2" type="NinePatchRect" parent="." unique_id=1489399995]
-layout_mode = 0
-offset_left = 304.0
-offset_top = 192.0
-offset_right = 368.0
-offset_bottom = 256.0
-scale = Vector2(4, 4)
-texture = ExtResource("6_ntaum")
-region_rect = Rect2(0, 0, 32, 32)
-patch_margin_left = 19
-patch_margin_top = 19
-patch_margin_right = 19
-patch_margin_bottom = 19
-axis_stretch_horizontal = 2
-axis_stretch_vertical = 2
-
-[node name="Boxing Ring3" type="NinePatchRect" parent="." unique_id=554507248]
-layout_mode = 0
-offset_left = 592.0
-offset_top = 64.0
-offset_right = 656.0
-offset_bottom = 128.0
-scale = Vector2(4, 4)
-texture = ExtResource("6_ntaum")
-region_rect = Rect2(0, 0, 32, 32)
-patch_margin_left = 19
-patch_margin_top = 19
-patch_margin_right = 19
-patch_margin_bottom = 19
-axis_stretch_horizontal = 2
-axis_stretch_vertical = 2
-
-[node name="Boxing Ring4" type="NinePatchRect" parent="." unique_id=2106469553]
-layout_mode = 0
-offset_left = 880.0
-offset_top = 192.0
-offset_right = 944.0
-offset_bottom = 256.0
-scale = Vector2(4, 4)
-texture = ExtResource("6_ntaum")
-region_rect = Rect2(0, 0, 32, 32)
-patch_margin_left = 19
-patch_margin_top = 19
-patch_margin_right = 19
-patch_margin_bottom = 19
-axis_stretch_horizontal = 2
-axis_stretch_vertical = 2
-
 [node name="ColorRect" type="ColorRect" parent="." unique_id=427655517]
 z_index = -4096
 layout_mode = 1
@@ -172,3 +109,19 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.030042782, 2.4065375e-08, 0.29198104, 1)
 metadata/_edit_lock_ = true
+
+[node name="Boxingring" parent="." unique_id=1260925737 node_paths=PackedStringArray("cursor_item") instance=ExtResource("8_odxbd")]
+position = Vector2(31, 59)
+cursor_item = NodePath("../UI/Cursor Item")
+
+[node name="Boxingring2" parent="." unique_id=542649254 node_paths=PackedStringArray("cursor_item") instance=ExtResource("8_odxbd")]
+position = Vector2(307, 194)
+cursor_item = NodePath("../UI/Cursor Item")
+
+[node name="Boxingring3" parent="." unique_id=1986683942 node_paths=PackedStringArray("cursor_item") instance=ExtResource("8_odxbd")]
+position = Vector2(586, 19)
+cursor_item = NodePath("../UI/Cursor Item")
+
+[node name="Boxingring4" parent="." unique_id=1852639417 node_paths=PackedStringArray("cursor_item") instance=ExtResource("8_odxbd")]
+position = Vector2(874, 189)
+cursor_item = NodePath("../UI/Cursor Item")

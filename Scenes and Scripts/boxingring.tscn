@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://sauej26tyky1"]
+
+[ext_resource type="Texture2D" uid="uid://bn1y854ovymfh" path="res://Visual Assets/Boxing Ring.png" id="1_11345"]
+[ext_resource type="Script" uid="uid://dpn4pdj3huibm" path="res://Scenes and Scripts/boxingring.gd" id="1_uph8w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uph8w"]
+size = Vector2(184, 184)
+
+[node name="Boxingring" type="Area2D" unique_id=1260925737]
+script = ExtResource("1_uph8w")
+
+[node name="Boxing Ring" type="NinePatchRect" parent="." unique_id=122072286]
+offset_right = 64.0
+offset_bottom = 64.0
+scale = Vector2(4, 4)
+texture = ExtResource("1_11345")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 19
+patch_margin_top = 19
+patch_margin_right = 19
+patch_margin_bottom = 19
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=847475291]
+position = Vector2(128, 128)
+shape = SubResource("RectangleShape2D_uph8w")
+
+[node name="boxers" type="Node" parent="." unique_id=1422039710]
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

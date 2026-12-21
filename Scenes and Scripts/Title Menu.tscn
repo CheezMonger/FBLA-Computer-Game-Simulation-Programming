@@ -1,4 +1,4 @@
-[gd_scene load_steps=0 format=3 uid="uid://cjn2khd5duykf"]
+[gd_scene format=3 uid="uid://cjn2khd5duykf"]
 
 [ext_resource type="Script" uid="uid://cp0mxd6n8ltvk" path="res://Scenes and Scripts/title_menu.gd" id="1_ovx4t"]
 [ext_resource type="Theme" uid="uid://bw41bxsj2ocq3" path="res://Punch Out Theme.tres" id="1_tp4g5"]

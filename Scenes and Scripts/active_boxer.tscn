@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dl2tyuounb6mo" path="res://Visual Assets/Character/boxer_topdown/Sheet.png" id="1_yokbt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4fl58"]
-radius = 6.89668
+radius = 8.64466
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_deed3"]
 radius = 13.0
@@ -1951,4 +1951,5 @@ libraries = {
 }
 autoplay = "idle"
 
+[connection signal="body_entered" from="appearance/glove_r/glove_hit" to="." method="_on_glove_hit_body_entered"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -26,7 +26,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if velocity != Vector2.ZERO:
 		if !is_attacking:
-			animation_player.play("walk")
+			animation_player.play("walk",0.05)
 	for i in get_parent().get_children():
 		if i.player != player:
 			look_at(i.position)
@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 			if position.distance_to(i.position) < 40:
 				if !is_attacking:
 					is_attacking = true
-					animation_player.play("punch_r")
+					animation_player.play("punch_r",0.3)
 
 			
 
@@ -47,3 +47,8 @@ func _physics_process(delta: float) -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "punch_r":
 		is_attacking =false
+
+
+func _on_glove_hit_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D and is_attacking:
+		body.velocity += (body.global_position - global_position).normalized()*-100

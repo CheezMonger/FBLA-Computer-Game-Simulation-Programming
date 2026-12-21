@@ -1,4 +1,4 @@
-[gd_resource type="Theme" format=3 uid="uid://bw41bxsj2ocq3"]
+[gd_resource type="Theme" load_steps=0 format=3 uid="uid://bw41bxsj2ocq3"]
 
 [ext_resource type="FontFile" uid="uid://dedpdc1bq2mx0" path="res://punch-out-nes.woff" id="1_jlx1a"]
 [ext_resource type="Texture2D" uid="uid://cenwqq4ea3xen" path="res://Visual Assets/UI/Check Slot Dark.png" id="2_e8qgy"]

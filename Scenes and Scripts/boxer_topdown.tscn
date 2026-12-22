@@ -19,11 +19,9 @@ script = ExtResource("1_3ribs")
 [node name="visuals" type="Node2D" parent="." unique_id=468576360]
 
 [node name="head" type="Sprite2D" parent="visuals" unique_id=356058374]
-modulate = Color(0.9722776, 0.70858544, 0.5486142, 1)
 texture = ExtResource("1_ja85i")
 
 [node name="hair" type="Sprite2D" parent="visuals" unique_id=1501433551]
-modulate = Color(0.4547869, 0.31299412, 0.08428823, 1)
 texture = ExtResource("3_3ribs")
 
 [node name="eyes" type="Sprite2D" parent="visuals" unique_id=379723220]

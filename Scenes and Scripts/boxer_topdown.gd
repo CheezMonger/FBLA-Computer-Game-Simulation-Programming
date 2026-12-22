@@ -44,6 +44,7 @@ func _physics_process(_delta: float) -> void:
 	match boxer.hairstyle:
 		HAIR_1:
 			hair.texture = TD_HAIR_1
+
 		HAIR_2:
 			hair.texture = TD_HAIR_2
 		HAIR_3:

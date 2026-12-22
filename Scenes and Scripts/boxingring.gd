@@ -9,5 +9,6 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 				var selected_boxer: BoxerItem = cursor_item.get_child(1)
 				var new_boxer = BOXER_TOPDOWN.instantiate()
 				new_boxer.position = get_global_mouse_position()
+				new_boxer.boxer = selected_boxer.boxer
 				boxers.add_child(new_boxer)
 				selected_boxer.queue_free()

@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://coegf634puol3" path="res://Scenes and Scripts/boxer_topdown.gd" id="1_3ribs"]
 [ext_resource type="Texture2D" uid="uid://hicl6dw76uug" path="res://Visual Assets/Character/Boxer Top Down/head1.png" id="1_ja85i"]
-[ext_resource type="Texture2D" uid="uid://dcwwfut5w57vy" path="res://Visual Assets/Character/Boxer Top Down/hair3.png" id="2_cpxcg"]
+[ext_resource type="Texture2D" uid="uid://x8u02a0djp2v" path="res://Visual Assets/Character/Boxer Top Down/hair6.png" id="3_3ribs"]
 [ext_resource type="Texture2D" uid="uid://bh2k58ob1gbnk" path="res://Visual Assets/Character/Boxer Pieces/Eyes/2.png" id="3_dger1"]
 [ext_resource type="Texture2D" uid="uid://djhcncbgy2okq" path="res://Visual Assets/Character/Boxer Top Down/upper_arm.png" id="4_03fdf"]
 [ext_resource type="Texture2D" uid="uid://csw46trllxld5" path="res://Visual Assets/Character/Boxer Top Down/lower_arm.png" id="5_q0dcd"]
 [ext_resource type="Texture2D" uid="uid://s5ec4rn2gioe" path="res://Visual Assets/Character/Boxer Top Down/strap.png" id="6_3ribs"]
 [ext_resource type="Texture2D" uid="uid://d0lmvh42dd1xo" path="res://Visual Assets/Character/Boxer Top Down/glove.png" id="7_q0dcd"]
+[ext_resource type="Texture2D" uid="uid://cqlxmt5m6tlw" path="res://Visual Assets/Character/Boxer Top Down/wristband.png" id="9_wjuko"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_q0dcd"]
 
@@ -23,7 +24,7 @@ texture = ExtResource("1_ja85i")
 
 [node name="hair" type="Sprite2D" parent="visuals" unique_id=1501433551]
 modulate = Color(0.4547869, 0.31299412, 0.08428823, 1)
-texture = ExtResource("2_cpxcg")
+texture = ExtResource("3_3ribs")
 
 [node name="eyes" type="Sprite2D" parent="visuals" unique_id=379723220]
 position = Vector2(-2, -15)
@@ -53,9 +54,12 @@ position = Vector2(-7, -1)
 texture = ExtResource("6_3ribs")
 
 [node name="Glove" type="Sprite2D" parent="visuals/arm_r/UpperArmR" unique_id=656674649]
-modulate = Color(1, 1, 0, 1)
 position = Vector2(-48, -5)
 texture = ExtResource("7_q0dcd")
+
+[node name="Wristband" type="Sprite2D" parent="visuals/arm_r/UpperArmR" unique_id=1935562320]
+position = Vector2(67, 1)
+texture = ExtResource("9_wjuko")
 
 [node name="arm_l" type="Node2D" parent="visuals" unique_id=832356243]
 position = Vector2(9, 0)
@@ -82,9 +86,13 @@ scale = Vector2(-1, 1)
 texture = ExtResource("6_3ribs")
 
 [node name="Glove" type="Sprite2D" parent="visuals/arm_l/UpperArmL" unique_id=74920798]
-modulate = Color(1, 1, 0, 1)
+self_modulate = Color(1, 1, 0, 1)
 position = Vector2(-48, -5)
 texture = ExtResource("7_q0dcd")
+
+[node name="Wristband" type="Sprite2D" parent="visuals/arm_l/UpperArmL" unique_id=1729564307]
+position = Vector2(67, 1.0000058)
+texture = ExtResource("9_wjuko")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=481454936]
 shape = SubResource("CircleShape2D_q0dcd")

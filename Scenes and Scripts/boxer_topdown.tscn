@@ -808,7 +808,7 @@ tracks/16/keys = {
 "times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.0]
+"values": [1.5707964, 1.5707964, 1.5707964]
 }
 tracks/17/type = "value"
 tracks/17/imported = false

@@ -30,8 +30,7 @@ var boxer:Boxer
 @onready var glover: Sprite2D = $visuals/arm_r/UpperArmR/LowerArmR/Glove
 @onready var wristbandr: Sprite2D = $visuals/arm_r/UpperArmR/LowerArmR/Wristband
 @onready var strapr: Sprite2D = $visuals/arm_r/UpperArmR/Strap
-@export var move_speed: float = 200.0
-@export var vision_range: float = 500.0
+@export var move_speed: float = 100.0
 var target: TopDownBoxer = null
 
 
@@ -73,22 +72,17 @@ func update_visuals():
 
 func _physics_process(_delta: float) -> void:
 	update_visuals()
+	find_target()
 	
-	if player:
-		find_target()
-		if target:
-			var direction := global_position.direction_to(target.global_position)
-			velocity = direction * move_speed
-			look_at(target.global_position)
-			move_and_slide()
+	if target:
+		if position.distance_to(target.position) > 70:
+			velocity += global_position.direction_to(target.global_position) * move_speed
+		look_at(target.global_position)
+		move_and_slide()
 
 func find_target() -> void:
-	var closest_dist := vision_range
 	target = null
 	
 	for child in get_parent().get_children():
-		if child is TopDownBoxer and child != self and not child.player:
-			var dist := global_position.distance_to(child.global_position)
-			if dist < closest_dist:
-				closest_dist = dist
-				target = child
+		if child is TopDownBoxer and child != self:
+			target = child

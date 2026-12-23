@@ -83,10 +83,10 @@ func _physics_process(_delta: float) -> void:
 		
 		if cycle < 1.8:
 			# 1circle
-			var side = 1.0 if int(Time.get_ticks_msec() / 2500) % 2 == 0 else -1.0
+			var side = 1.0 if int(Time.get_ticks_msec() / 2500.0) % 2 == 0 else -1.0
 			var orbit = dir.orthogonal() * side
 			var pull = clamp((dist - 140.0) / 50.0, -1.0, 1.0)
-			velocity = (orbit + dir * pull).normalized() * move_speed
+			velocity = (orbit + dir * pull).normalized() * move_speed 
 		elif cycle < 2.1:
 			#2.attack
 			velocity = dir * (move_speed * 2.8)

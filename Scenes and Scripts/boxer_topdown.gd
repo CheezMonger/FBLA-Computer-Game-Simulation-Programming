@@ -75,8 +75,25 @@ func _physics_process(_delta: float) -> void:
 	find_target()
 	
 	if target:
-		if position.distance_to(target.position) > 70:
-			velocity += global_position.direction_to(target.global_position) * move_speed
+		var dir = global_position.direction_to(target.global_position)
+		var dist = global_position.distance_to(target.global_position)
+		
+		#2,5secs
+		var cycle = fmod((Time.get_ticks_msec() / 1000.0) + (get_instance_id() * 0.37), 2.5)
+		
+		if cycle < 1.8:
+			# 1circle
+			var side = 1.0 if int(Time.get_ticks_msec() / 2500) % 2 == 0 else -1.0
+			var orbit = dir.orthogonal() * side
+			var pull = clamp((dist - 140.0) / 50.0, -1.0, 1.0)
+			velocity = (orbit + dir * pull).normalized() * move_speed
+		elif cycle < 2.1:
+			#2.attack
+			velocity = dir * (move_speed * 2.8)
+		else:
+			#3.dogdge
+			velocity = (-dir + dir.orthogonal() * 0.5).normalized() * (move_speed * 2.2)
+			
 		look_at(target.global_position)
 		move_and_slide()
 

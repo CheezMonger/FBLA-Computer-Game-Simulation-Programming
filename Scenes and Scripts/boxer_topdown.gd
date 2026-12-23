@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name TopDownBoxer
 @onready var head: Sprite2D = $visuals/head
 const HAIR_1 = preload("uid://8oouyajy8es5")
 const HAIR_2 = preload("uid://iyoyg3ovixp4")
@@ -14,19 +15,32 @@ const TD_HAIR_5 = preload("uid://bv8ghmhwbg178")
 const TD_HAIR_6 = preload("uid://x8u02a0djp2v")
 
 var boxer:Boxer
+@export var player: bool
 @onready var hair: Sprite2D = $visuals/hair
+@onready var eyes: Sprite2D = $visuals/eyes
+@onready var arm_l: Node2D = $visuals/arm_l
+@onready var upper_arm_l: Sprite2D = $visuals/arm_l/UpperArmL
+@onready var lower_arm_l: Sprite2D = $visuals/arm_l/UpperArmL/LowerArmL
+@onready var glovel: Sprite2D = $visuals/arm_l/UpperArmL/LowerArmL/Glove
+@onready var wristbandl: Sprite2D = $visuals/arm_l/UpperArmL/LowerArmL/Wristband
+@onready var strapl: Sprite2D = $visuals/arm_l/UpperArmL/Strap
+@onready var arm_r: Node2D = $visuals/arm_r
 @onready var upper_arm_r: Sprite2D = $visuals/arm_r/UpperArmR
 @onready var lower_arm_r: Sprite2D = $visuals/arm_r/UpperArmR/LowerArmR
-@onready var upper_arm_l: Sprite2D = $visuals/arm_l/UpperArmL
-@onready var lower_arm_l: Sprite2D = $visuals/arm_l/UpperArmL/LowerArml
+@onready var glover: Sprite2D = $visuals/arm_r/UpperArmR/LowerArmR/Glove
+@onready var wristbandr: Sprite2D = $visuals/arm_r/UpperArmR/LowerArmR/Wristband
 @onready var strapr: Sprite2D = $visuals/arm_r/UpperArmR/Strap
-@onready var strapl: Sprite2D = $visuals/arm_l/UpperArmL/Strap
-@onready var glover: Sprite2D = $visuals/arm_r/UpperArmR/Glove
-@onready var glovel: Sprite2D = $visuals/arm_l/UpperArmL/Glove
-@onready var wristbandr: Sprite2D = $visuals/arm_r/UpperArmR/Wristband
-@onready var wristbandl: Sprite2D = $visuals/arm_l/UpperArmL/Wristband
+@export var move_speed: float = 200.0
+@export var vision_range: float = 500.0
+var target: TopDownBoxer = null
 
-func _physics_process(_delta: float) -> void:
+
+func _ready() -> void:
+	if !boxer:
+		boxer = Boxer.new()
+		boxer.randomize_appearance()
+
+func update_visuals():
 	head.self_modulate = boxer.skin
 	hair.self_modulate = boxer.hair
 	upper_arm_r.self_modulate = boxer.skin
@@ -55,3 +69,26 @@ func _physics_process(_delta: float) -> void:
 			hair.texture = TD_HAIR_5
 		HAIR_6:
 			hair.texture = TD_HAIR_6
+
+
+func _physics_process(_delta: float) -> void:
+	update_visuals()
+	
+	if player:
+		find_target()
+		if target:
+			var direction := global_position.direction_to(target.global_position)
+			velocity = direction * move_speed
+			look_at(target.global_position)
+			move_and_slide()
+
+func find_target() -> void:
+	var closest_dist := vision_range
+	target = null
+	
+	for child in get_parent().get_children():
+		if child is TopDownBoxer and child != self and not child.player:
+			var dist := global_position.distance_to(child.global_position)
+			if dist < closest_dist:
+				closest_dist = dist
+				target = child

@@ -7,5 +7,5 @@ func _ready() -> void:
 	team_name.text = Globals.team_name
 	amount.text = str(int(Globals.money))
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

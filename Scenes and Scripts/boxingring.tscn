@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bn1y854ovymfh" path="res://Visual Assets/Boxing Ring.png" id="1_11345"]
 [ext_resource type="Script" uid="uid://dpn4pdj3huibm" path="res://Scenes and Scripts/boxingring.gd" id="1_uph8w"]
+[ext_resource type="PackedScene" uid="uid://dd78bwi2mljac" path="res://Scenes and Scripts/boxer_topdown.tscn" id="3_8gcrb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uph8w"]
 size = Vector2(184, 184)
@@ -27,5 +28,8 @@ position = Vector2(128, 128)
 shape = SubResource("RectangleShape2D_uph8w")
 
 [node name="boxers" type="Node" parent="." unique_id=1422039710]
+
+[node name="BoxerTopdown" parent="boxers" unique_id=1830048543 instance=ExtResource("3_8gcrb")]
+position = Vector2(95, 184)
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
